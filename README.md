@@ -17,47 +17,25 @@ Includes detailed thermodynamic data callouts at critical process boundaries, mo
 
 The model reproduces the full hydrogen production train — from raw naphtha desulphurization through steam reforming, CO shift conversion, and final purification — using DWSIM's reactor and separation unit operations to approximate the real plant's process chemistry and operating conditions.
 
-Process Overview
-
-Raw Naphtha + H₂ 
-        │
-        ▼
-┌───────────────────┐
-│ desulphurization    │  Hydrogenation of organic sulphur (thiophene,
-│                     │  mercaptans) to H₂S; olefin saturation
-└───────┬─────────────┘
-        ▼
-┌───────────────────┐
-│   Pre-reformer       │  Converts all higher hydrocarbons to CH₄
-└───────┬─────────────┘
-        ▼
-┌───────────────────┐
-│  Tubular Reformer    │  Steam reforming: CH₄ + H₂O ⇌ CO + 3H₂
-└───────┬─────────────┘
-        ▼
-┌───────────────────┐
-│  CO Shift Converter  │  Water-gas shift: CO + H₂O ⇌ CO₂ + H₂
-└───────┬─────────────┘
-        ▼
-┌───────────────────┐
-│      PSA Unit         │  Pressure swing adsorption → 99.99% H₂
-└───────┬─────────────┘
-        ▼
-   H₂ Product (≥20 kg/cm²g, ≤43°C)
-
 
 
 DWSIM Implementation Notes
+
 Property package:
 Peng-Robinson (PR) throughout.
+
 PDS / FDS reactors:
 modeled as Conversion Reactors with fixed-conversion hydrogenation reactions (thiophene, ethanethiol, olefin saturation) — chosen over Gibbs reactors since these reactions run essentially to completion under excess H₂ at 380°C.
+
 Pre-reformer / Tubular Reformer:
 modeled as Gibbs/Equilibrium Reactors, since steam reforming and methane slip are genuinely equilibrium-limited and composition-sensitive to temperature, pressure, and steam-to-carbon ratio.
+
 CO Shift Converter:
 modeled as an Equilibrium Reactor with the water-gas shift reaction (CO + H₂O ⇌ CO₂ + H₂), using built-in Gibbs free energy data for the equilibrium constant.
+
 PSA Unit:
-modeled as a Component Splitter with 86% H₂ recovery to product and near-total rejection of CH₄, CO, CO₂, H₂O, and N₂ to off-gas 
+modeled as a Component Splitter with 86% H₂ recovery to product and near-total rejection of CH₄, CO, CO₂, H₂O, and N₂ to off-gas.
+
 Steam-to-carbon ratio:
 maintained at ≥2.5 at the reformer feed mixer, per design basis.
 
